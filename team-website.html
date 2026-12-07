@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FCAI Student Community</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #f5f7f2; background: #101b22; font-family: Arial, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .top { height: 72px; padding: 0 8%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ffffff20; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: bold; letter-spacing: 2px; }
+    .logo-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 10px; color: #102027; background: #c5f36b; }
+    .top a:last-child { color: #c5f36b; font-size: 14px; }
+    .hero { position: relative; overflow: hidden; padding: 82px 10% 70px; background: linear-gradient(120deg, #182b31, #273951 58%, #49386c); }
+    .hero:after { position: absolute; top: -170px; right: 4%; width: 430px; height: 430px; border: 1px solid #ffffff20; border-radius: 50%; content: ''; box-shadow: 0 0 0 42px #ffffff08, 0 0 0 84px #ffffff05; }
+    .eyebrow { color: #c5f36b; font-size: 11px; font-weight: bold; letter-spacing: 3px; }
+    h1 { position: relative; z-index: 1; max-width: 700px; margin: 18px 0; font-family: Georgia, serif; font-size: clamp(44px, 7vw, 82px); font-weight: normal; line-height: .98; letter-spacing: -3px; }
+    h1 span { color: #c5f36b; font-style: italic; }
+    .intro { max-width: 430px; color: #c5cbd1; font-size: 15px; line-height: 1.8; }
+    .main { max-width: 1180px; margin: auto; padding: 66px 28px 82px; }
+    .heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 25px; }
+    h2 { margin: 0; font-family: Georgia, serif; font-size: 36px; font-weight: normal; }
+    .count { color: #a5b0b7; font-size: 12px; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { position: relative; overflow: hidden; padding: 0; border: 1px solid #ffffff20; border-radius: 12px; background: #19262e; color: white; text-align: left; cursor: pointer; transition: .25s; }
+    .card:hover { transform: translateY(-6px); border-color: #c5f36b; box-shadow: 0 18px 35px #0005; }
+    .card img { display: block; width: 100%; height: 220px; object-fit: cover; object-position: center 30%; background: #263640; }
+    .card-info { display: block; padding: 17px; }
+    .card-number { position: absolute; top: 12px; left: 12px; padding: 6px 9px; border-radius: 20px; background: #101b22cc; color: #c5f36b; font-size: 10px; }
+    .card-name { display: block; font-size: 16px; font-weight: bold; }
+    .card-course { display: block; margin-top: 6px; color: #a5b0b7; font-size: 11px; }
+    .card-arrow { position: absolute; right: 16px; bottom: 20px; color: #c5f36b; font-size: 20px; }
+    footer { display: flex; justify-content: space-between; padding: 22px 8%; border-top: 1px solid #ffffff20; color: #a5b0b7; font-size: 11px; }
+    footer strong { color: #c5f36b; }
+    dialog { position: relative; width: min(700px, calc(100% - 28px)); max-width: none; padding: 0; overflow: hidden; border: 1px solid #ffffff25; border-radius: 15px; background: #17252c; color: white; box-shadow: 0 25px 90px #0009; }
+    dialog::backdrop { background: #081116d9; backdrop-filter: blur(5px); }
+    dialog[open] { display: grid; grid-template-columns: .85fr 1.15fr; }
+    .detail-photo { width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: center 28%; background: #263640; }
+    .detail { padding: 38px 30px 28px; }
+    .detail h2 { margin: 10px 0; font-size: 30px; }
+    .major { margin-bottom: 24px; color: #a5b0b7; font-size: 13px; line-height: 1.6; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #ffffff18; font-size: 12px; }
+    .row span { color: #a5b0b7; font-size: 10px; letter-spacing: 1px; }
+    .group { margin-top: 20px; }
+    .group h3 { margin: 0 0 9px; color: #c5f36b; font-size: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { padding: 7px 10px; border-radius: 20px; background: #263640; color: #e1e7e9; font-size: 10px; }
+    .contacts { display: grid; gap: 9px; margin-top: 24px; color: #c5f36b; font-size: 12px; overflow-wrap: anywhere; }
+    .close { position: absolute; z-index: 2; top: 12px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #101b22cc; color: white; font-size: 22px; cursor: pointer; }
+    @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) {
+      .top { padding: 0 5%; }
+      .hero { padding: 65px 7%; }
+      .hero:after { right: -250px; }
+      .main { padding: 48px 18px 60px; }
+      .heading { align-items: start; gap: 10px; }
+      h2 { font-size: 29px; }
+      .cards { grid-template-columns: 1fr; }
+      .card img { height: 250px; }
+      footer { padding: 20px 5%; }
+      dialog[open] { display: block; max-height: calc(100% - 28px); overflow: auto; }
+      .detail-photo { display: block; height: 230px; min-height: 0; }
+      .detail { padding: 25px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top">
+    <div class="logo"><span class="logo-mark">B</span><span>BSU &nbsp; FCAI</span></div>
+    <a href="#team">Meet the team &nbsp; ↘</a>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow">BENI SUEF UNIVERSITY · FCAI</p>
+    <h1>One community.<br><span>Different stories.</span></h1>
+    <p class="intro">Get to know the students behind the ideas. Select a profile to see more about each team member.</p>
+  </header>
+
+  <main class="main" id="team">
+    <div class="heading"><h2>Meet the team</h2><span class="count">04 STUDENTS &nbsp;·&nbsp; 2026</span></div>
+    <section class="cards">
+      <button class="card" type="button" data-name="Mina Melad Bebawy" data-photo="mina-melad.jpg" data-email="mina1992008@gmail.com" data-phone="+20 122 079 2204" data-instagram="https://www.instagram.com/mina.meladd?gwpx=MXNnbzg3dHc5aW1wcg%3D%3D&amp;utm_source=qr" data-interests="Web design|Reading|Gaming" data-skills="HTML and CSS basics|Problem solving|Teamwork">
+        <span class="card-number">01</span><img src="mina-melad.jpg" alt="Mina Melad Bebawy"><span class="card-info"><span class="card-name">Mina Melad Bebawy</span><span class="card-course">Computer Science · First Year</span></span><span class="card-arrow">↗</span>
+      </button>
+      <button class="card" type="button" data-name="Mina Hany Nassif" data-photo="mina-hany.jpg" data-email="mh275527@gmail.com" data-phone="01287599756" data-interests="Boxing" data-skills="HTML basics|CSS basics|Teamwork|Problem solving">
+        <span class="card-number">02</span><img src="mina-hany.jpg" alt="Mina Hany Nassif"><span class="card-info"><span class="card-name">Mina Hany Nassif</span><span class="card-course">Computer Science · First Year</span></span><span class="card-arrow">↗</span>
+      </button>
+      <button class="card" type="button" data-name="Yousef Wageh" data-photo="yousef-wageh.jpg" data-email="youseffwageh2008@gmail.com" data-phone="01280464593">
+        <span class="card-number">03</span><img src="yousef-wageh.jpg" alt="Yousef Wageh"><span class="card-info"><span class="card-name">Yousef Wageh</span><span class="card-course">Computer Science · First Year</span></span><span class="card-arrow">↗</span>
+      </button>
+      <button class="card" type="button" data-name="Mostafa Mahmoud" data-photo="mostafa-mahmoud.jpg" data-email="mm11662007@gmail.com">
+        <span class="card-number">04</span><img src="mostafa-mahmoud.jpg" alt="Mostafa Mahmoud"><span class="card-info"><span class="card-name">Mostafa Mahmoud</span><span class="card-course">Computer Science · First Year</span></span><span class="card-arrow">↗</span>
+      </button>
+    </section>
+  </main>
+
+  <footer><span>BSU <strong>FCAI</strong></span><span>Made by students, for students.</span><span>2026</span></footer>
+
+  <dialog id="profile">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <img class="detail-photo" id="detailPhoto" src="" alt="">
+    <div class="detail">
+      <p class="eyebrow">STUDENT PROFILE</p>
+      <h2 id="detailName"></h2>
+      <p class="major">Computer Science and Artificial Intelligence<br>Beni Suef University · First Year</p>
+      <div class="group" id="interestGroup"><h3>Interests</h3><div class="tags" id="interests"></div></div>
+      <div class="group" id="skillGroup"><h3>Skills</h3><div class="tags" id="skills"></div></div>
+      <div class="contacts"><a id="email"></a><a id="phone"></a><a id="instagram" target="_blank" rel="noopener noreferrer" hidden>Instagram ↗</a></div>
+    </div>
+  </dialog>
+
+  <script>
+    const profile = document.getElementById('profile');
+    const makeTags = function (id, groupId, values) {
+      const list = document.getElementById(id);
+      const group = document.getElementById(groupId);
+      list.textContent = '';
+      group.hidden = !values;
+      if (values) values.split('|').forEach(function (value) {
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = value;
+        list.appendChild(tag);
+      });
+    };
+
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        document.getElementById('detailPhoto').src = card.dataset.photo;
+        document.getElementById('detailPhoto').alt = card.dataset.name;
+        document.getElementById('detailName').textContent = card.dataset.name;
+        makeTags('interests', 'interestGroup', card.dataset.interests);
+        makeTags('skills', 'skillGroup', card.dataset.skills);
+
+        const email = document.getElementById('email');
+        email.href = 'mailto:' + card.dataset.email;
+        email.textContent = card.dataset.email;
+
+        const phone = document.getElementById('phone');
+        phone.hidden = !card.dataset.phone;
+        if (card.dataset.phone) {
+          phone.href = 'tel:' + card.dataset.phone.replace(/[^+\d]/g, '');
+          phone.textContent = card.dataset.phone;
+        }
+
+        const instagram = document.getElementById('instagram');
+        instagram.hidden = !card.dataset.instagram;
+        instagram.href = card.dataset.instagram || '#';
+        profile.showModal();
+      });
+    });
+
+    document.querySelector('.close').addEventListener('click', function () { profile.close(); });
+    profile.addEventListener('click', function (event) {
+      if (event.target === profile) profile.close();
+    });
+  </script>
+</body>
+</html>
