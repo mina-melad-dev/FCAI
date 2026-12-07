@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FCAI Student Community</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">B</span><span>BSU <small>FCAI</small></span></a>
+    <a class="top-link" href="#students">Meet the students <span>↘</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> BENI SUEF UNIVERSITY · FCAI</p>
+        <h1>One community.<br><span>Different stories.</span></h1>
+        <p class="hero-text">Get to know the students behind the ideas. Choose a profile to see more.</p>
+        <a class="hero-button" href="#students">Explore our team <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-center">FCAI<span>BSU</span></div>
+        <span class="art-star star-one">✳</span>
+        <span class="art-star star-two">✦</span>
+      </div>
+      <div class="hero-bottom"><span>COMPUTER SCIENCE &amp; ARTIFICIAL INTELLIGENCE</span><span>STUDENT DIRECTORY&nbsp; / &nbsp;2026</span></div>
+    </section>
+
+    <section class="team-section" id="students">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE PEOPLE</p><h2>Meet the team<span>.</span></h2></div>
+        <p class="section-note">Four students, one university.<br>More profiles coming soon.</p>
+      </div>
+
+      <div class="member-grid">
+        <button class="member-card" type="button"
+          data-name="Mina Melad Bebawy" data-photo="mina-melad.jpg"
+          data-email="mina1992008@gmail.com" data-phone="+20 122 079 2204"
+          data-year="First Year" data-university="Beni Suef University"
+          data-major="Computer Science and Artificial Intelligence"
+          data-instagram="https://www.instagram.com/mina.meladd?gwpx=MXNnbzg3dHc5aW1wcg%3D%3D&amp;utm_source=qr"
+          data-interests="Web design|Reading|Gaming"
+          data-skills="HTML and CSS basics|Problem solving|Teamwork">
+          <span class="card-number">01</span>
+          <img src="mina-melad.jpg" alt="Mina Melad Bebawy" class="member-photo">
+          <span class="member-info"><span class="member-name">Mina Melad Bebawy</span><span class="member-major">Computer Science · First Year</span></span>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="member-card" type="button"
+          data-name="Mina Hany Nassif" data-photo="mina-hany.jpg"
+          data-email="mh275527@gmail.com" data-phone="01287599756"
+          data-year="First Year" data-university="Beni Suef University"
+          data-major="Computer Science and Artificial Intelligence"
+          data-interests="Boxing"
+          data-skills="HTML basics|CSS basics|Teamwork|Problem solving">
+          <span class="card-number">02</span>
+          <img src="mina-hany.jpg" alt="Mina Hany Nassif" class="member-photo">
+          <span class="member-info"><span class="member-name">Mina Hany Nassif</span><span class="member-major">Computer Science · First Year</span></span>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="member-card" type="button"
+          data-name="Yousef Wageh" data-photo="yousef-wageh.jpg"
+          data-email="youseffwageh2008@gmail.com" data-phone="01280464593"
+          data-year="First Year" data-university="Beni Suef University"
+          data-major="Computer Science and Artificial Intelligence">
+          <span class="card-number">03</span>
+          <img src="yousef-wageh.jpg" alt="Yousef Wageh" class="member-photo">
+          <span class="member-info"><span class="member-name">Yousef Wageh</span><span class="member-major">Computer Science · First Year</span></span>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="member-card" type="button"
+          data-name="Mostafa Mahmoud" data-photo="mostafa-mahmoud.jpg"
+          data-email="mm11662007@gmail.com"
+          data-year="First Year" data-university="Beni Suef University"
+          data-major="Computer Science and Artificial Intelligence">
+          <span class="card-number">04</span>
+          <img src="mostafa-mahmoud.jpg" alt="Mostafa Mahmoud" class="member-photo">
+          <span class="member-info"><span class="member-name">Mostafa Mahmoud</span><span class="member-major">Computer Science · First Year</span></span>
+          <span class="card-arrow">↗</span>
+        </button>
+      </div>
+      <p class="add-note"><span>+</span> More classmates will join this page</p>
+    </section>
+  </main>
+
+  <footer><span>BSU <b>FCAI</b></span><span>Made by students, for students.</span><span>2026</span></footer>
+
+  <dialog class="profile-dialog" id="profileDialog">
+    <button class="close-button" id="closeDialog" type="button" aria-label="Close profile">×</button>
+    <div class="dialog-photo-wrap"><img id="dialogPhoto" src="" alt="" class="dialog-photo"></div>
+    <div class="dialog-content">
+      <p class="eyebrow"><span class="live-dot"></span> STUDENT PROFILE</p>
+      <h2 id="dialogName"></h2>
+      <p class="dialog-major" id="dialogMajor"></p>
+      <div class="detail-row"><span>UNIVERSITY</span><strong id="dialogUniversity"></strong></div>
+      <div class="detail-row"><span>ACADEMIC YEAR</span><strong id="dialogYear"></strong></div>
+      <div class="detail-group" id="interestsGroup"><h3>Interests</h3><div class="tag-list" id="dialogInterests"></div></div>
+      <div class="detail-group" id="skillsGroup"><h3>Skills</h3><div class="tag-list" id="dialogSkills"></div></div>
+      <div class="contact-links">
+        <a id="dialogEmail" href=""></a>
+        <a id="dialogPhone" href=""></a>
+        <a id="dialogInstagram" href="" target="_blank" rel="noopener noreferrer" hidden>Instagram ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
